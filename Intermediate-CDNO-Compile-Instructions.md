@@ -1,0 +1,112 @@
+# Steps
+
+### Merge imports
+Prepare input for nutritional_components_framework template, only run after adding new imports
+
+`Run with make_imports`
+
+```
+robot merge --input imports/envo_import.owl --input imports/pato_import.owl --input imports/ro_import.owl --input imports/po_import.owl --input imports/chebi_import.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_merged.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_merged.owl" --output templates/input/imports_merged.owl
+```
+
+### Compile nutritional_components_framework template
+
+`Run with make_modules`
+
+```
+robot template --template templates/nutritional_components_framework.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "CHEBI:http://purl.obolibrary.org/obo/CHEBI_" --prefix "ENVO:http://purl.obolibrary.org/obo/ENVO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modulesintermediate/nutritional_components_framework.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" -o modules/intermediate/nutritional_components_framework.owl
+```
+
+### Merge imports_merged with nutritional_components_framework
+
+Need this step in order to be able to compile the sugar_derivatives.owl file otherwise some of the labels added to CHEBI terms in the nutritional_components_framework won't be found.
+
+`Run with make_modules`
+
+```
+robot merge --input templates/input/imports_merged.owl --input modules/intermediate/nutritional_components_framework.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_NCF_merged.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_NCF_merged.owl" --output templates/input/imports_NCF_merged.owl
+```
+
+
+### Compile sugar_derivatives template
+
+`Run with make_modules`
+
+```
+robot template --template templates/sugar_derivatives.csv -i templates/input/imports_NCF_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "CHEBI:http://purl.obolibrary.org/obo/CHEBI_" --prefix "ENVO:http://purl.obolibrary.org/obo/ENVO_"  annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/sugar_derivatives.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/sugar_derivatives.owl" -o modules/sugar_derivatives.owl
+```
+
+
+### Compile mappings template
+
+`Run with make_modules`
+
+```
+robot template --template templates/mappings.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "CHEBI:http://purl.obolibrary.org/obo/CHEBI_" --prefix "ENVO:http://purl.obolibrary.org/obo/ENVO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/mappings.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/mappings.owl" -o modules/mappings.owl
+```
+
+
+
+
+
+### Make object property free version of CHEBI
+
+Only run after adding to CHEBI import
+
+`Run with make_imports`
+
+```
+robot remove --input imports/chebi_import.owl --axioms logical annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/chebi_import_axioms_removed.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/chebi_import_axioms_removed.owl" --output modules/intermediate/chebi_import_axioms_removed.owl
+```
+
+### Merge imports, chebi_axiom_removed, and intermediate NCF
+
+`Run with make_modules`
+
+```
+robot merge --input imports/envo_import.owl --input imports/pato_import.owl --input imports/ro_import.owl --input modules/intermediate/chebi_import_axioms_removed.owl --input modules/intermediate/nutritional_components_framework.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --output modules/intermediate/nutritional_components_framework_CHEBI_AP.owl
+```
+### Remove unwanted terms from nutritional_components_framework
+
+This step removes the complement of classes in the `NCF_includes.txt`. At the moment `NCF_includes.txt` needs to be updated with the contents of `nutritional_components_framework.csv`. Do so by copying and pasting any new terms from the google sheet to this file. In the future we can try to automate this to pull directly from the google sheet. 
+
+Notes: the CDNO prefix is needed to keep (by not removing any) terms in the CDNO namespace. This command also uses the file `RO_includes.txt`, which is a list of RO terms to include. Doing so serves to get rid of unwanted terms when directly importing RO_import into cdno-edit.owl. Instead we get desired RO terms in this step. 
+
+`Run with make_modules`
+
+```
+robot remove --input modules/intermediate/nutritional_components_framework_CHEBI_AP.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --term-file templates/include/NCF_includes.txt --term-file templates/include/RO_includes.txt --term-file templates/include/PO_includes.txt --term-file templates/include/PATO_includes.txt --select complement --select classes --signature true annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --output modules/nutritional_components_framework_full.owl
+```
+
+
+
+
+
+
+## Appendix:
+
+Directory structure from `cdno/src/ontology`:
+
+```
+templates/
+    sugar_derivatives.csv
+    mappings.csv
+    nutritional_components_framework.csv
+    chemical_concentration.csv
+    input/
+        imports_merged.owl
+        imports_NCF_merged.owl (can maybe remove this and add NCF as import here after compiling nutritional_components_framework.owl)
+    include/
+        NCF_includes.txt  (can maybe auto gen these pulling from google sheet via script in future)
+        RO_includes.txt
+
+modules/
+    sugar_derivatives.owl
+    nutritional_components_framework_full.owl
+    chemical_concentration.owl
+    mappings.owl
+    intermediate/
+        nutritional_components_framework.owl
+        chebi_import_axioms_removed.owl
+        nutritional_components_framework_CHEBI_AP.owl
+```
