@@ -1,7 +1,7 @@
 # Steps
 
 ### Merge imports
-Prepare input for nutritional_components_framework template, only run after adding new imports
+Prepare input for nutritional_components_framework template, only need to run this after adding new imports
 
 `Run with make_imports`
 
@@ -51,7 +51,7 @@ robot template --template templates/mappings.csv -i templates/input/imports_merg
 
 ### Make object property free version of CHEBI
 
-Only run after adding to CHEBI import
+Only need to run this after adding to CHEBI import.
 
 `Run with make_imports`
 
