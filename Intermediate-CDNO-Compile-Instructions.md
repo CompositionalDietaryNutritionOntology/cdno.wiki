@@ -1,5 +1,7 @@
 # Steps
 
+Run the following protocol from the file path `cdno/src/ontology`
+
 ### Merge imports
 Prepare input for nutritional_components_framework template, only need to run this after adding new imports
 
