@@ -79,7 +79,11 @@ robot remove --input modules/intermediate/nutritional_components_framework_CHEBI
 ```
 
 
+### Compile chemical_concentration DOSDP
 
+```
+./run.sh make all_modules
+```
 
 
 
