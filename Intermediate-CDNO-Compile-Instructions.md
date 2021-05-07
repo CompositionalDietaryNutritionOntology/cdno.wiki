@@ -6,7 +6,7 @@ Prepare input for nutritional_components_framework template, only need to run th
 `Run with make_imports`
 
 ```
-robot merge --input imports/envo_import.owl --input imports/pato_import.owl --input imports/ro_import.owl --input imports/po_import.owl --input imports/chebi_import.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_merged.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_merged.owl" --output templates/input/imports_merged.owl
+robot merge --input imports/envo_import.owl --input imports/pato_import.owl --input imports/bfo_import.owl --input imports/ro_import.owl --input imports/po_import.owl --input imports/chebi_import.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_merged.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/templates/input/imports_merged.owl" --output templates/input/imports_merged.owl
 ```
 
 ### Compile nutritional_components_framework template
