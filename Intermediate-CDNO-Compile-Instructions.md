@@ -75,7 +75,7 @@ Notes: the CDNO prefix is needed to keep (by not removing any) terms in the CDNO
 `Run with make_modules`
 
 ```
-robot remove --input modules/intermediate/nutritional_components_framework_CHEBI_AP.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --term-file templates/include/NCF_includes.txt --term-file templates/include/RO_includes.txt --term-file templates/include/PO_includes.txt --term-file templates/include/PATO_includes.txt --select complement --select classes --signature true annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --output modules/nutritional_components_framework_full.owl
+robot remove --input modules/intermediate/nutritional_components_framework_CHEBI_AP.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --term-file templates/include/NCF_includes.txt --term-file templates/include/RO_includes.txt --term-file templates/include/BFO_includes.txt --term-file templates/include/PATO_includes.txt --select complement --select classes --signature true annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --output modules/nutritional_components_framework_full.owl
 ```
 
 
