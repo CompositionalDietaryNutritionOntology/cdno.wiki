@@ -61,18 +61,30 @@ Only need to run this after adding to CHEBI import.
 robot remove --input imports/chebi_import.owl --axioms logical annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/chebi_import_axioms_removed.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/chebi_import_axioms_removed.owl" --output modules/intermediate/chebi_import_axioms_removed.owl
 ```
 
+
+### Make object property free version of ENVO
+
+Only need to run this after adding to ENVO import.
+
+`Run with make_imports`
+
+```
+robot remove --input imports/envo_import.owl --axioms logical annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/envo_import_axioms_removed.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/envo_import_axioms_removed.owl" --output modules/intermediate/envo_import_axioms_removed.owl
+```
+
+
 ### Merge imports, chebi_axiom_removed, and intermediate NCF
 
 `Run with make_modules`
 
 ```
-robot merge --input imports/envo_import.owl --input imports/pato_import.owl --input imports/ro_import.owl --input modules/intermediate/chebi_import_axioms_removed.owl --input modules/intermediate/nutritional_components_framework.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --output modules/intermediate/nutritional_components_framework_CHEBI_AP.owl
+robot merge --input modules/intermediate/envo_import_axioms_removed.owl --input imports/pato_import.owl --input imports/ro_import.owl --input modules/intermediate/chebi_import_axioms_removed.owl --input modules/intermediate/nutritional_components_framework.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --output modules/intermediate/nutritional_components_framework_CHEBI_AP.owl
 ```
 ### Remove unwanted terms from nutritional_components_framework
 
-This step removes the complement of classes in the `NCF_includes.txt`. At the moment `NCF_includes.txt` needs to be updated with the contents of `nutritional_components_framework.csv`. Do so by copying and pasting any new terms from the google sheet to this file. In the future we can try to automate this to pull directly from the google sheet. 
+This step removes the complement of classes in the `NCF_includes.txt`. At the moment `NCF_includes.txt` needs to be updated with the contents of `nutritional_components_framework.csv`. Do so by copying and pasting any new terms from the google sheet to this file. In the future we can try to automate this to pull directly from the google sheet.
 
-Notes: the CDNO prefix is needed to keep (by not removing any) terms in the CDNO namespace. This command also uses the file `RO_includes.txt`, which is a list of RO terms to include. Doing so serves to get rid of unwanted terms when directly importing RO_import into cdno-edit.owl. Instead we get desired RO terms in this step. 
+Notes: the CDNO prefix is needed to keep (by not removing any) terms in the CDNO namespace. This command also uses the file `RO_includes.txt`, which is a list of RO terms to include. Doing so serves to get rid of unwanted terms when directly importing RO_import into cdno-edit.owl. Instead we get desired RO terms in this step.
 
 `Run with make_modules`
 
@@ -114,5 +126,6 @@ modules/
     intermediate/
         nutritional_components_framework.owl
         chebi_import_axioms_removed.owl
+        envo_import_axioms_removed.owl
         nutritional_components_framework_CHEBI_AP.owl
 ```
