@@ -1,4 +1,31 @@
-# Steps
+# Running imports
+
+## Setup
+
+Running imports requires the ODK docker 
+
+Step 1) Make sure to have installed docker (if not already), See the https://www.docker.com/get-started. Docker desktop on a personal computer, (docker hub for a cloud image?).
+
+Step 2) Following the instructions described in the [ODK](https://github.com/INCATools/ontology-development-kit), pull the ODK docker image
+
+```
+docker pull obolibrary/odkfull
+```
+
+## Run make imports
+
+We can run all existing imports from `cdno/src/ontology` with the following command on unix/linux:
+
+`./run.sh make all_imports`
+
+We can also run individual imports one at a time for example CHEBI with the command:
+
+```
+./run.sh make imports/chebi_import.owl
+```
+**Note** running the CHEBI import requires at least 8 GB ram so it will need to be done either on good laptop or an external server. 
+
+# Steps for compiling CDNO
 
 Run the following protocol from the file path `cdno/src/ontology`
 
