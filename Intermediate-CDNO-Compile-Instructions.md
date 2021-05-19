@@ -16,7 +16,7 @@ robot merge --input imports/envo_import.owl --input imports/pato_import.owl --in
 `Run with make_modules`
 
 ```
-robot template --template templates/nutritional_components_framework.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "CHEBI:http://purl.obolibrary.org/obo/CHEBI_" --prefix "ENVO:http://purl.obolibrary.org/obo/ENVO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modulesintermediate/nutritional_components_framework.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" -o modules/intermediate/nutritional_components_framework.owl
+robot template --template templates/nutritional_components_framework.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "CHEBI:http://purl.obolibrary.org/obo/CHEBI_" --prefix "ENVO:http://purl.obolibrary.org/obo/ENVO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" -o modules/intermediate/nutritional_components_framework.owl
 ```
 
 ### Merge imports_merged with nutritional_components_framework
