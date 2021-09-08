@@ -134,6 +134,7 @@ In order to prepare a new CDNO release (after completing all the above steps) ru
 ./run.sh make prepare_release
 ```
 
+The process for making a release is similar to that in ENVO see directions [here](https://github.com/EnvironmentOntology/envo/wiki/Making-a-release). 
 
 
 # Appendix:
