@@ -126,9 +126,17 @@ robot remove --input modules/intermediate/nutritional_components_framework_CHEBI
 ./run.sh make all_modules
 ```
 
+# Preparing a new release
+
+In order to prepare a new CDNO release (after completing all the above steps) run the following command:
+
+```
+./run.sh make prepare_release
+```
 
 
-## Appendix:
+
+# Appendix:
 
 Directory structure from `cdno/src/ontology`:
 
