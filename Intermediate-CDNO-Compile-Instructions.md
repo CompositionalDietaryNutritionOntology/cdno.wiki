@@ -120,7 +120,7 @@ Only need to run this after adding to ENVO import.
 robot remove --input imports/envo_import.owl --axioms logical annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/envo_import_axioms_removed.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/envo_import_axioms_removed.owl" --output modules/intermediate/envo_import_axioms_removed.owl
 ```
 
-### Make object property free version for PATO
+### Make object property free version of PATO
 
 Only need to run this after adding to PATO import.
 
