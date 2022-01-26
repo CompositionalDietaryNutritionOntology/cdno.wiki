@@ -126,7 +126,6 @@ robot remove --input imports/envo_import.owl --axioms logical annotate --ontolog
 
 ```
 robot remove --input imports/pato_import.owl --axioms logical annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/pato_import_axioms_removed.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/pato_import_axioms_removed.owl" --output modules/intermediate/pato_import_axioms_removed.owl
-
 ```
 
 ### Merge imports, chebi_axiom_removed, and intermediate NCF
