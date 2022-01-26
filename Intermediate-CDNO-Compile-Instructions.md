@@ -46,6 +46,30 @@ robot merge --input imports/envo_import.owl --input imports/pato_import.owl --in
 robot template --template templates/nutritional_components_framework.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "CHEBI:http://purl.obolibrary.org/obo/CHEBI_" --prefix "ENVO:http://purl.obolibrary.org/obo/ENVO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" -o modules/intermediate/nutritional_components_framework.owl
 ```
 
+### Compile dietary_material_physical_attribute template
+
+`Run with make_modules`
+
+```
+robot template --template templates/dietary_material_physical_attribute.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "PATO:http://purl.obolibrary.org/obo/PATO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/dietary_material_physical_attribute.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/dietary_material_physical_attribute.owl" -o modules/intermediate/dietary_material_physical_attribute.owl
+```
+
+### Compile the nutritional_functional_attribute template
+
+`Run with make_modules`
+
+```
+robot template --template templates/nutritional_functional_attribute.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "PATO:http://purl.obolibrary.org/obo/PATO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_functional_attribute.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_functional_attribute.owl" -o modules/intermediate/nutritional_functional_attribute.owl
+```
+
+### Compile the dietary_role template
+
+`Run with make_modules`
+
+```
+robot template --template templates/dietary_role.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "BFO:http://purl.obolibrary.org/obo/BFO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/dietary_role.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/dietary_role.owl" -o modules/intermediate/dietary_role.owl
+```
+
 ### Merge imports_merged with nutritional_components_framework
 
 Need this step in order to be able to compile the sugar_derivatives.owl file otherwise some of the labels added to CHEBI terms in the nutritional_components_framework won't be found.
@@ -75,9 +99,6 @@ robot template --template templates/mappings.csv -i templates/input/imports_merg
 ```
 
 
-
-
-
 ### Make object property free version of CHEBI
 
 Only need to run this after adding to CHEBI import.
@@ -99,14 +120,23 @@ Only need to run this after adding to ENVO import.
 robot remove --input imports/envo_import.owl --axioms logical annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/envo_import_axioms_removed.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/envo_import_axioms_removed.owl" --output modules/intermediate/envo_import_axioms_removed.owl
 ```
 
+### Make object property free version for PATO
+
+`Run with make_imports`
+
+```
+robot remove --input imports/pato_import.owl --axioms logical annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/pato_import_axioms_removed.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/pato_import_axioms_removed.owl" --output modules/intermediate/pato_import_axioms_removed.owl
+
+```
 
 ### Merge imports, chebi_axiom_removed, and intermediate NCF
 
 `Run with make_modules`
 
 ```
-robot merge --input modules/intermediate/envo_import_axioms_removed.owl --input imports/pato_import.owl --input imports/ro_import.owl --input modules/intermediate/chebi_import_axioms_removed.owl --input modules/intermediate/nutritional_components_framework.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --output modules/intermediate/nutritional_components_framework_CHEBI_AP.owl
+robot merge --input modules/intermediate/envo_import_axioms_removed.owl --input modules/intermediate/pato_import_axioms_removed.owl --input imports/ro_import.owl --input modules/intermediate/chebi_import_axioms_removed.owl --input modules/intermediate/nutritional_components_framework.owl --input modules/intermediate/dietary_material_physical_attribute.owl --input modules/intermediate/nutritional_functional_attribute.owl --input modules/intermediate/dietary_role.owl annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework_CHEBI_AP.owl" --output modules/intermediate/nutritional_components_framework_CHEBI_AP.owl
 ```
+
 ### Remove unwanted terms from nutritional_components_framework
 
 This step removes the complement of classes in the `NCF_includes.txt`. At the moment `NCF_includes.txt` needs to be updated with the contents of `nutritional_components_framework.csv`. Do so by copying and pasting any new terms from the google sheet to this file. In the future we can try to automate this to pull directly from the google sheet.
@@ -118,7 +148,6 @@ Notes: the CDNO prefix is needed to keep (by not removing any) terms in the CDNO
 ```
 robot remove --input modules/intermediate/nutritional_components_framework_CHEBI_AP.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --term-file templates/include/NCF_includes.txt --term-file templates/include/RO_includes.txt --term-file templates/include/BFO_includes.txt --term-file templates/include/PATO_includes.txt --select complement --select classes --signature true annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/nutritional_components_framework_full.owl" --output modules/nutritional_components_framework_full.owl
 ```
-
 
 ### Compile chemical_concentration DOSDP
 
