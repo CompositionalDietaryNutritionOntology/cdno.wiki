@@ -122,6 +122,8 @@ robot remove --input imports/envo_import.owl --axioms logical annotate --ontolog
 
 ### Make object property free version for PATO
 
+Only need to run this after adding to PATO import.
+
 `Run with make_imports`
 
 ```
