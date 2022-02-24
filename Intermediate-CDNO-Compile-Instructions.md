@@ -1,3 +1,8 @@
+# Branch and Merge Workflow
+
+CDNO strives to follow best practices as  such we use a branch and merge workflow to made new additions to the project. We encourage CDNO developers to use the following ENVO documentation about a [branch and merge workflow](https://github.com/EnvironmentOntology/envo/wiki/Adding-classes-to-ENVO#envo-editors-daily-work-flow). Make sure to use this (CDNO's) github repo not ENVO's as shown in the linked protocol. 
+
+
 # Running imports
 
 ## Setup
