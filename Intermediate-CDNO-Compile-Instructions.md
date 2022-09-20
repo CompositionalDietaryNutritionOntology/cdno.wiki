@@ -177,7 +177,7 @@ The process for making a release is similar to that in ENVO see directions [here
 robot reason --input cdno.owl --reasoner ELK --equivalent-classes-allowed none
 ```
 
-If there are duplicated terms, they can be edited in the cdno-edit.owl file and save the file as RDF/XML. Then the command for make the release can be run again and the cdno.owl file it will contain the changes in the cdno-edit.owl file. 
+If there are duplicated terms, they can be edited in the cdno-edit.owl file and save the file as RDF/XML. Then the command to make the release can be run again and the cdno.owl file will contain the changes made in the cdno-edit.owl file. 
 
 # Appendix:
 
