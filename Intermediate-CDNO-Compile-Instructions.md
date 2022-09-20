@@ -160,11 +160,6 @@ robot remove --input modules/intermediate/nutritional_components_framework_CHEBI
 ```
 ./run.sh make all_modules
 ```
-### Check for duplicated concentration terms
-
-```
-robot reason --input cdno.owl --reasoner ELK --equivalent-classes-allowed none
-```
 
 # Preparing a new release
 
@@ -176,6 +171,13 @@ In order to prepare a new CDNO release (after completing all the above steps) ru
 
 The process for making a release is similar to that in ENVO see directions [here](https://github.com/EnvironmentOntology/envo/wiki/Making-a-release). 
 
+### Check for duplicated concentration terms
+
+```
+robot reason --input cdno.owl --reasoner ELK --equivalent-classes-allowed none
+```
+
+If there are duplicated terms, they can be edited in the cdno-edit.owl file and save the file as RDF/XML. Then the command for make the release can be run again and the cdno.owl file it will contain the changes in the cdno-edit.owl file. 
 
 # Appendix:
 
