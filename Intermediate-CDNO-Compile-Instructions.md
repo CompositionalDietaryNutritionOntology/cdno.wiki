@@ -160,6 +160,11 @@ robot remove --input modules/intermediate/nutritional_components_framework_CHEBI
 ```
 ./run.sh make all_modules
 ```
+### Check for duplicated concentration terms
+
+```
+robot reason --input cdno.owl --reasoner ELK --equivalent-classes-allowed none
+```
 
 # Preparing a new release
 
