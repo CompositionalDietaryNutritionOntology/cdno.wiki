@@ -181,7 +181,7 @@ If there are duplicated terms, they can be edited in the cdno-edit.owl file and 
 
 The deprecated terms should look like this: 
 
-![Screen Shot 2022-09-12 at 4 56 34 pm](https://user-images.githubusercontent.com/25215773/191642889-f763e7e8-5d8f-4991-9131-af46d4154081.png)
+<img width="1316" alt="Screen Shot 2022-09-22 at 12 15 32 pm" src="https://user-images.githubusercontent.com/25215773/191643599-1540c3b8-840e-4190-9cba-d4c3d8f45e75.png">
 
 
 # Appendix:
