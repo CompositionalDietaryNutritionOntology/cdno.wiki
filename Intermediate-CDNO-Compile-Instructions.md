@@ -178,6 +178,10 @@ robot reason --input cdno.owl --reasoner ELK --equivalent-classes-allowed none
 ```
 
 If there are duplicated terms, they can be edited in the cdno-edit.owl file and save the file as RDF/XML. Then the command to make the release can be run again and the cdno.owl file will contain the changes made in the cdno-edit.owl file. 
+The deprecated terms should look like this: 
+
+![Screen Shot 2022-09-12 at 4 56 34 pm](https://user-images.githubusercontent.com/25215773/191642889-f763e7e8-5d8f-4991-9131-af46d4154081.png)
+
 
 # Appendix:
 
