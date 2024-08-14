@@ -161,7 +161,8 @@ robot remove --input modules/intermediate/nutritional_components_framework_CHEBI
 ./run.sh make all_modules
 ```
 
-#Check for deprecated terms in cdno-edit.owl
+### Check for deprecated terms in cdno-edit.owl
+
 We need to check if the deprecated terms are still deprecated (terms mentioned in Issue #101 and Issue #125) after running the pipeline, for this open protege and check that they are properly deprecated. If they have to be deprecated again please follow this [guideline](https://ontology-development-kit.readthedocs.io/_/downloads/en/latest/pdf/)
 
 
