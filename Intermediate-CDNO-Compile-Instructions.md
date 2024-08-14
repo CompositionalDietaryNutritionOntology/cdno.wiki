@@ -176,7 +176,7 @@ In order to prepare a new CDNO release (after completing all the above steps) ru
 
 The process for making a release is similar to that in ENVO see directions [here](https://github.com/EnvironmentOntology/envo/wiki/Making-a-release). 
 
-### Check for duplicated concentration terms
+### Check for duplicated concentration terms in the cdno.owl file after a new release
 
 ```
 robot reason --input cdno.owl --reasoner ELK --equivalent-classes-allowed none
