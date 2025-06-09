@@ -163,7 +163,7 @@ robot remove --input modules/intermediate/nutritional_components_framework_CHEBI
 
 ### Check for deprecated terms in cdno-edit.owl
 
-We need to check if the deprecated terms are still deprecated (terms mentioned in Issue #101 and Issue #125) after running the pipeline, open the cdno-edit.owl file in protege and check that they are properly deprecated using control + find. If they have to be deprecated again please follow this [guideline](https://ontology-development-kit.readthedocs.io/_/downloads/en/latest/pdf/).
+We need to check if the deprecated terms are still deprecated (terms mentioned in Issue #101 and Issue #144) after running the pipeline, open the cdno-edit.owl file in protege and check that they are properly deprecated using control + find. If they have to be deprecated again please follow this [guideline](https://ontology-development-kit.readthedocs.io/_/downloads/en/latest/pdf/).
 
 
 # Preparing a new release
