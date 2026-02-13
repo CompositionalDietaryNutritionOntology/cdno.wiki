@@ -51,6 +51,19 @@ robot merge --input imports/envo_import.owl --input imports/pato_import.owl --in
 robot template --template templates/nutritional_components_framework.csv -i templates/input/imports_merged.owl --prefix "CDNO:http://purl.obolibrary.org/obo/CDNO_" --prefix "CHEBI:http://purl.obolibrary.org/obo/CHEBI_" --prefix "ENVO:http://purl.obolibrary.org/obo/ENVO_" annotate --ontology-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" --version-iri "http://purl.obolibrary.org/obo/cdno/modules/intermediate/nutritional_components_framework.owl" -o modules/intermediate/nutritional_components_framework.owl
 ```
 
+If we get some errors running this command like: 
+<img width="2124" height="113" alt="Screenshot 2026-02-13 at 2 58 28 pm" src="https://github.com/user-attachments/assets/dd78980b-d0c4-44e9-853e-1ba2badf9e36" />
+
+We need to remove some terminologies so we can delete them from the NCF template after we made changes, otherwise the changes we make are not going to happen, the issue is explained in [#issue109](https://github.com/CompositionalDietaryNutritionOntology/cdno/issues/109)
+
+The terms are: 
+
+CHEBI:23042 "carotene",
+CHEBI:28794 "coumarin",
+CHEBI:28802 "flavonols",
+CHEBI:24698 "hydroxyflavone"
+
+
 ### Compile dietary_material_physical_attribute template
 
 `Run with make_modules`
