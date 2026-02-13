@@ -54,7 +54,7 @@ robot template --template templates/nutritional_components_framework.csv -i temp
 If we get some errors running this command like: 
 <img width="2124" height="113" alt="Screenshot 2026-02-13 at 2 58 28 pm" src="https://github.com/user-attachments/assets/dd78980b-d0c4-44e9-853e-1ba2badf9e36" />
 
-We need to remove some terminologies so we can delete them from the NCF template after we made changes, otherwise the changes we make are not going to happen, the issue is explained in [#issue109](https://github.com/CompositionalDietaryNutritionOntology/cdno/issues/109)
+We need to add some terms that were previously deleted from the NCF template if we want to make changes and delete them from the edit file before we do the release. Otherwise the changes we make are not going to happen, the issue is explained in [#issue109](https://github.com/CompositionalDietaryNutritionOntology/cdno/issues/109)
 
 The terms are: 
 
